@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { logoutAdminAction } from "@/lib/auth/actions";
 import { cn } from "@/lib/utils";
@@ -149,14 +150,13 @@ export function AdminShell({
           href="/admin"
           className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
         >
-          <div className="flex flex-col">
-            <span className="font-serif tracking-[0.18em] text-lg leading-none text-white">
-              JUBOH
-            </span>
-            <span className="text-[7px] tracking-[0.34em] uppercase font-sans text-brand-brass font-semibold mt-0.5">
-              COMPANIES
-            </span>
-          </div>
+          <Image
+            src="/media/juboh-logo.webp"
+            alt="JUBOH Companies"
+            width={497}
+            height={242}
+            className="h-7 w-auto object-contain"
+          />
           <span className="text-[9px] uppercase tracking-kicker px-2 py-0.5 border border-brand-brass/40 bg-brand-brass/10 text-brand-brass rounded-[2px] font-semibold">
             Admin
           </span>
@@ -203,11 +203,15 @@ export function AdminShell({
           <aside className="relative z-10 w-[85vw] max-w-xs bg-[#09121C] border-r border-white/10 flex flex-col justify-between h-full shadow-2xl">
             <div className="overflow-y-auto">
               <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-                <div className="flex flex-col">
-                  <span className="font-serif tracking-[0.2em] text-xl font-medium text-white">
-                    JUBOH
-                  </span>
-                  <span className="text-[8px] tracking-[0.26em] uppercase font-sans text-brand-brass font-semibold">
+                <div className="flex flex-col gap-1">
+                  <Image
+                    src="/media/juboh-logo.webp"
+                    alt="JUBOH Companies"
+                    width={497}
+                    height={242}
+                    className="h-7 w-auto object-contain object-left"
+                  />
+                  <span className="text-[8px] tracking-[0.22em] uppercase font-sans text-brand-brass font-semibold">
                     CMS CONTROL PORTAL
                   </span>
                 </div>
@@ -235,13 +239,14 @@ export function AdminShell({
               href="/admin"
               className="flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
             >
-              <span className="font-serif tracking-[0.2em] text-2xl font-medium text-white leading-none">
-                JUBOH
-              </span>
-              <span className="text-[8px] tracking-[0.36em] uppercase font-sans text-brand-brass font-semibold mt-1">
-                COMPANIES
-              </span>
-              <span className="text-[9px] tracking-[0.2em] uppercase font-sans text-white/45 mt-2 pt-2 border-t border-white/10">
+              <Image
+                src="/media/juboh-logo.webp"
+                alt="JUBOH Companies"
+                width={497}
+                height={242}
+                className="h-9 w-auto object-contain object-left"
+              />
+              <span className="text-[9px] tracking-[0.2em] uppercase font-sans text-white/45 mt-2.5 pt-2 border-t border-white/10">
                 CMS Control Portal
               </span>
             </Link>

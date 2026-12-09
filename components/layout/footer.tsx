@@ -1,5 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { MapPin, Phone, Mail, Linkedin, Instagram, Youtube } from "lucide-react";
 
@@ -15,14 +16,15 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link
               href="/"
-              className="inline-flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
+              className="inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
             >
-              <span className="font-serif tracking-[0.18em] text-3xl font-normal leading-none text-white">
-                {siteConfig.shortName}
-              </span>
-              <span className="text-[9px] tracking-[0.38em] uppercase font-sans font-medium text-brand-brass mt-1.5">
-                COMPANIES
-              </span>
+              <Image
+                src="/media/juboh-logo.webp"
+                alt={siteConfig.name}
+                width={497}
+                height={242}
+                className="h-11 w-auto object-contain"
+              />
             </Link>
 
             <p className="text-white/70 text-xs sm:text-sm leading-relaxed max-w-xs font-light">

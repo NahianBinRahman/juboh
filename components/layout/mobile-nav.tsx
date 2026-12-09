@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Search, Phone, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
@@ -87,14 +88,15 @@ export function MobileNav({ isDark = false }: MobileNavProps) {
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
-              className="flex flex-col tracking-wider font-serif text-xl font-normal text-white rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+              className="inline-flex items-center rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
             >
-              <span className="font-serif tracking-[0.18em] text-lg leading-none">
-                {siteConfig.shortName}
-              </span>
-              <span className="text-[8px] tracking-[0.34em] uppercase font-sans text-brand-brass mt-1 font-semibold">
-                COMPANIES
-              </span>
+              <Image
+                src="/media/juboh-logo.webp"
+                alt={siteConfig.name}
+                width={497}
+                height={242}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
 
             <div className="flex items-center gap-1">

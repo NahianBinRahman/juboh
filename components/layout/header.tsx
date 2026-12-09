@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 import { DesktopNav } from "@/components/layout/desktop-nav";
@@ -44,28 +45,22 @@ export function Header() {
       )}
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
-        {/* Brand Wordmark matching reference */}
-        <Link href="/" className="group flex flex-col focus:outline-none">
-          <span
+        {/* Official Brand Logo */}
+        <Link
+          href="/"
+          className="group inline-flex items-center rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+        >
+          <Image
+            src="/media/juboh-logo.webp"
+            alt={siteConfig.name}
+            width={497}
+            height={242}
+            priority
             className={cn(
-              "font-serif tracking-[0.18em] text-2xl sm:text-[26px] font-normal leading-none transition-colors",
-              isDarkOverlay || isScrolled
-                ? "text-white"
-                : "text-brand-charcoal group-hover:text-brand-navy"
+              "h-9 sm:h-10 w-auto object-contain transition-all duration-200",
+              !(isDarkOverlay || isScrolled) && "brightness-0 opacity-90"
             )}
-          >
-            {siteConfig.shortName}
-          </span>
-          <span
-            className={cn(
-              "text-[8px] tracking-[0.38em] uppercase font-sans font-medium mt-1 transition-colors",
-              isDarkOverlay || isScrolled
-                ? "text-[#C5A059]"
-                : "text-brand-charcoal/60"
-            )}
-          >
-            COMPANIES
-          </span>
+          />
         </Link>
 
         {/* Desktop Nav Links */}

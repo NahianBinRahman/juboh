@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useActionState } from "react";
 import { loginAdminAction } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
@@ -28,12 +29,13 @@ export default function AdminLoginPage() {
             href="/"
             className="inline-flex flex-col items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
           >
-            <span className="font-serif tracking-[0.2em] text-3xl font-normal text-white leading-none">
-              JUBOH
-            </span>
-            <span className="text-[8px] tracking-[0.38em] uppercase font-sans text-brand-brass font-semibold mt-1">
-              COMPANIES
-            </span>
+            <Image
+              src="/media/juboh-logo.webp"
+              alt="JUBOH Companies"
+              width={497}
+              height={242}
+              className="h-11 w-auto object-contain"
+            />
           </Link>
 
           <div className="pt-3 border-t border-white/10">

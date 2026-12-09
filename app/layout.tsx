@@ -87,7 +87,7 @@ export default function RootLayout({
     legalName: siteConfig.legalEntityName,
     alternateName: siteConfig.shortName,
     url: "https://juboh.com",
-    logo: "https://juboh.com/media/preview-hero-architecture.jpg",
+    logo: "https://juboh.com/media/juboh-logo.webp",
     slogan: siteConfig.brandStatement,
     description: siteConfig.description,
     email: siteConfig.inquiryEmail,
