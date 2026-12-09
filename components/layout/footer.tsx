@@ -65,12 +65,17 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-xs text-white/70 font-light">
               <li>
+                <Link href="/" className="hover:text-brand-brass transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-brand-brass transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/companies" className="hover:text-brand-brass transition-colors">
+                <Link href="/services" className="hover:text-brand-brass transition-colors">
                   Services
                 </Link>
               </li>

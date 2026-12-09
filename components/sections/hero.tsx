@@ -189,7 +189,7 @@ export function Hero() {
                   variant="outline"
                   className="border-white/45 text-white bg-black/20 backdrop-blur-sm hover:bg-white/10 hover:border-white hover:text-white font-medium text-xs tracking-[0.14em] uppercase h-11 px-6 sm:px-7 gap-2 rounded-[2px] transition-all"
                 >
-                  <Link href="/companies" className="inline-flex items-center gap-2">
+                  <Link href="/services" className="inline-flex items-center gap-2">
                     <span>OUR SERVICES</span>
                     <ArrowRight className="w-4 h-4 stroke-[2]" />
                   </Link>

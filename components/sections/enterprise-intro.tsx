@@ -73,7 +73,7 @@ export function EnterpriseIntro() {
               size="sm"
               className="h-9 px-4 text-[11px] tracking-kicker shrink-0"
             >
-              <Link href="/companies" className="inline-flex items-center gap-1.5">
+              <Link href="/services" className="inline-flex items-center gap-1.5">
                 <span>EXPLORE OUR SERVICES</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>

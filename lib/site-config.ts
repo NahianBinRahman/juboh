@@ -14,8 +14,9 @@ export const siteConfig = {
   description:
     "JUBOH Companies International is a privately held enterprise advancing real estate development, business strategy, government contracting, strategic investments, executive education, and community impact across the United States and select international markets.",
   primaryNavigation: [
+    { title: "Home", href: "/" },
     { title: "About", href: "/about" },
-    { title: "Services", href: "/companies" },
+    { title: "Services", href: "/services" },
     { title: "Projects", href: "/projects" },
     { title: "Companies", href: "/companies" },
     { title: "Insights", href: "/news" },

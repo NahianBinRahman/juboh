@@ -14,7 +14,7 @@ export function DesktopNav({ isDark = false }: DesktopNavProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden lg:flex items-center gap-7">
+    <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
       {siteConfig.primaryNavigation.map((item) => {
         const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
 
