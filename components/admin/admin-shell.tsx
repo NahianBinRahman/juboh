@@ -153,9 +153,9 @@ export function AdminShell({
           <Image
             src="/media/juboh-logo.webp"
             alt="JUBOH Companies"
-            width={497}
-            height={242}
-            className="h-7 w-auto object-contain"
+            width={864}
+            height={409}
+            className="h-8 w-auto object-contain"
           />
           <span className="text-[9px] uppercase tracking-kicker px-2 py-0.5 border border-brand-brass/40 bg-brand-brass/10 text-brand-brass rounded-[2px] font-semibold">
             Admin
@@ -207,9 +207,9 @@ export function AdminShell({
                   <Image
                     src="/media/juboh-logo.webp"
                     alt="JUBOH Companies"
-                    width={497}
-                    height={242}
-                    className="h-7 w-auto object-contain object-left"
+                    width={864}
+                    height={409}
+                    className="h-8 w-auto object-contain object-left"
                   />
                   <span className="text-[8px] tracking-[0.22em] uppercase font-sans text-brand-brass font-semibold">
                     CMS CONTROL PORTAL
@@ -242,9 +242,9 @@ export function AdminShell({
               <Image
                 src="/media/juboh-logo.webp"
                 alt="JUBOH Companies"
-                width={497}
-                height={242}
-                className="h-9 w-auto object-contain object-left"
+                width={864}
+                height={409}
+                className="h-10 w-auto object-contain object-left"
               />
               <span className="text-[9px] tracking-[0.2em] uppercase font-sans text-white/45 mt-2.5 pt-2 border-t border-white/10">
                 CMS Control Portal

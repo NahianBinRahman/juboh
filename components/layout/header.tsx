@@ -53,11 +53,11 @@ export function Header() {
           <Image
             src="/media/juboh-logo.webp"
             alt={siteConfig.name}
-            width={497}
-            height={242}
+            width={864}
+            height={409}
             priority
             className={cn(
-              "h-9 sm:h-10 w-auto object-contain transition-all duration-200",
+              "h-10 sm:h-11 w-auto object-contain transition-all duration-200",
               !(isDarkOverlay || isScrolled) && "brightness-0 opacity-90"
             )}
           />

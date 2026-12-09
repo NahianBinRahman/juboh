@@ -32,9 +32,9 @@ export default function AdminLoginPage() {
             <Image
               src="/media/juboh-logo.webp"
               alt="JUBOH Companies"
-              width={497}
-              height={242}
-              className="h-11 w-auto object-contain"
+              width={864}
+              height={409}
+              className="h-12 w-auto object-contain"
             />
           </Link>
 

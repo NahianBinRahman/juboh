@@ -93,9 +93,9 @@ export function MobileNav({ isDark = false }: MobileNavProps) {
               <Image
                 src="/media/juboh-logo.webp"
                 alt={siteConfig.name}
-                width={497}
-                height={242}
-                className="h-8 w-auto object-contain"
+                width={864}
+                height={409}
+                className="h-9 w-auto object-contain"
               />
             </Link>
 
