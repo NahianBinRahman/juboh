@@ -54,7 +54,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section className="scroll-section relative min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-6 sm:py-8 lg:py-6 border-b border-brand-hairline overflow-hidden bg-[#FAF8F5]">
+    <section className="scroll-section relative min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-12 sm:py-14 lg:py-6 border-b border-brand-hairline overflow-hidden bg-[#FAF8F5]">
       {/* Background visual subtly placed on left */}
       <div className="absolute inset-y-0 left-0 w-full lg:w-1/2 z-0 opacity-20 pointer-events-none">
         <Image

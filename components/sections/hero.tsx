@@ -173,12 +173,12 @@ export function Hero() {
               </p>
 
               {/* Action Buttons */}
-              <div className="pt-3 flex flex-wrap items-center gap-3.5">
+              <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                 <Button
                   asChild
-                  className="bg-[#C5A059] hover:bg-[#B38F48] text-[#181512] font-semibold text-xs tracking-[0.14em] uppercase h-11 px-6 sm:px-7 gap-2 rounded-[2px] transition-all hover:shadow-[0_4px_20px_rgba(197,160,89,0.35)]"
+                  className="w-full sm:w-auto justify-center bg-[#C5A059] hover:bg-[#B38F48] text-[#181512] font-semibold text-xs tracking-[0.14em] uppercase h-11 px-6 sm:px-7 gap-2 rounded-[2px] transition-all hover:shadow-[0_4px_20px_rgba(197,160,89,0.35)]"
                 >
-                  <Link href="/projects" className="inline-flex items-center gap-2">
+                  <Link href="/projects" className="inline-flex items-center justify-center gap-2">
                     <span>OUR PROJECTS</span>
                     <ArrowRight className="w-4 h-4 stroke-[2.4]" />
                   </Link>
@@ -187,9 +187,9 @@ export function Hero() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/45 text-white bg-black/20 backdrop-blur-sm hover:bg-white/10 hover:border-white hover:text-white font-medium text-xs tracking-[0.14em] uppercase h-11 px-6 sm:px-7 gap-2 rounded-[2px] transition-all"
+                  className="w-full sm:w-auto justify-center border-white/45 text-white bg-black/20 backdrop-blur-sm hover:bg-white/10 hover:border-white hover:text-white font-medium text-xs tracking-[0.14em] uppercase h-11 px-6 sm:px-7 gap-2 rounded-[2px] transition-all"
                 >
-                  <Link href="/services" className="inline-flex items-center gap-2">
+                  <Link href="/services" className="inline-flex items-center justify-center gap-2">
                     <span>OUR SERVICES</span>
                     <ArrowRight className="w-4 h-4 stroke-[2]" />
                   </Link>
@@ -219,13 +219,13 @@ export function Hero() {
       {/* Bottom 5 Metrics Strip matching Reference Photo Exactly */}
       <div className="relative z-20 w-full shrink-0 bg-[#070D14]/95 backdrop-blur-md border-t border-white/15">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10 py-4 sm:py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-white/10 lg:divide-x lg:divide-white/10 py-3 sm:py-5 gap-y-2 lg:gap-y-0">
             {stats.map((stat, idx) => (
               <div
                 key={stat.label1}
-                className={`flex items-center gap-3.5 px-3 sm:px-5 py-2.5 lg:py-1 ${
-                  idx === 0 ? "lg:pl-0" : ""
-                } ${idx === stats.length - 1 ? "lg:pr-0" : ""}`}
+                className={`flex items-center gap-3 px-2 sm:px-5 py-2 lg:py-1 border-b border-white/10 sm:border-b-0 ${
+                  idx === stats.length - 1 ? "col-span-2 sm:col-span-1 border-b-0" : ""
+                } ${idx === 0 ? "lg:pl-0" : ""} ${idx === stats.length - 1 ? "lg:pr-0" : ""}`}
               >
                 {stat.icon}
                 <div className="flex flex-col">

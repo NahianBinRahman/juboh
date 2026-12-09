@@ -31,7 +31,7 @@ export function GovernmentContractingSection() {
   ];
 
   return (
-    <section className="scroll-section bg-[#0C151D] text-white min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-6 sm:py-8 lg:py-6 border-b border-white/10 overflow-hidden relative">
+    <section className="scroll-section bg-[#0C151D] text-white min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-12 sm:py-14 lg:py-6 border-b border-white/10 overflow-hidden relative">
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 my-auto flex flex-col justify-center space-y-6 lg:space-y-8">
         {/* Main 2-Column Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

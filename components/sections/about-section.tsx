@@ -31,7 +31,7 @@ export function AboutSection() {
   ];
 
   return (
-    <section className="scroll-section bg-[#FAF8F5] text-brand-charcoal min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-6 sm:py-8 lg:py-6 border-b border-brand-hairline overflow-hidden">
+    <section className="scroll-section bg-[#FAF8F5] text-brand-charcoal min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center py-12 sm:py-14 lg:py-6 border-b border-brand-hairline overflow-hidden">
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 my-auto flex flex-col justify-center space-y-6 lg:space-y-8">
         {/* Top Split Row: Narrative & Portrait with Quote */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -69,9 +69,9 @@ export function AboutSection() {
 
           {/* Right Column: Portrait + Quote Card */}
           <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end slide-from-right">
-            <div className="relative flex items-center max-w-lg w-full">
+            <div className="relative flex flex-col sm:flex-row sm:items-center max-w-lg w-full">
               {/* Executive Portrait with Zoom/Unmask Effect */}
-              <div className="img-unmask-container relative aspect-[4/5] w-[260px] sm:w-[320px] lg:w-[340px] max-h-[46vh] rounded-[2px] overflow-hidden border border-brand-hairline shadow-md bg-brand-navy">
+              <div className="img-unmask-container relative aspect-[4/3] sm:aspect-[4/5] w-full sm:w-[320px] lg:w-[340px] max-h-[46vh] rounded-[2px] overflow-hidden border border-brand-hairline shadow-md bg-brand-navy">
                 <Image
                   src="/assets/leadership-portrait-unverified.jpg"
                   alt="JUBOH Leadership"
@@ -81,8 +81,8 @@ export function AboutSection() {
                 />
               </div>
 
-              {/* Floating Quote Card */}
-              <div className="absolute -right-2 sm:right-0 lg:-right-4 bottom-4 sm:bottom-8 bg-white p-4 sm:p-5 max-w-[210px] sm:max-w-[240px] shadow-lg border border-brand-hairline rounded-[2px] space-y-2.5 z-10 card-hover-lift">
+              {/* Floating Quote Card (Stacks cleanly on mobile, floats on sm+) */}
+              <div className="relative sm:absolute mt-3 sm:mt-0 sm:right-0 lg:-right-4 sm:bottom-8 bg-white p-4 sm:p-5 w-full sm:max-w-[240px] shadow-lg border border-brand-hairline rounded-[2px] space-y-2.5 z-10 card-hover-lift">
                 <p className="font-serif text-xs sm:text-sm text-brand-charcoal italic leading-snug">
                   &ldquo;We develop with purpose, execute with excellence, and create lasting impact.&rdquo;
                 </p>

@@ -37,3 +37,6 @@ yarn-error.log*
 .vscode/
 .idea/
 Thumbs.db
+
+.vercel
+.env*

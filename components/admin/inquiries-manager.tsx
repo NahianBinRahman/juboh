@@ -114,8 +114,10 @@ export function InquiriesManager({ initialInquiries }: InquiriesManagerProps) {
           {(["ALL", "NEW", "IN_PROGRESS", "RESOLVED", "ARCHIVED"] as const).map((status) => (
             <button
               key={status}
+              type="button"
+              aria-pressed={selectedStatus === status}
               onClick={() => setSelectedStatus(status)}
-              className={`px-3 py-1.5 rounded-[2px] transition-all flex items-center gap-1.5 whitespace-nowrap font-medium ${
+              className={`px-3 py-1.5 rounded-[2px] transition-all flex items-center gap-1.5 whitespace-nowrap font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass ${
                 selectedStatus === status
                   ? "bg-brand-brass text-brand-navy font-semibold shadow-sm"
                   : "bg-white/5 hover:bg-white/10 text-white/70"
@@ -252,7 +254,12 @@ export function InquiriesManager({ initialInquiries }: InquiriesManagerProps) {
                     {inq.phone ? (
                       <div className="flex items-center gap-2">
                         <Phone className="w-3.5 h-3.5 text-brand-brass shrink-0" />
-                        <span>{inq.phone}</span>
+                        <a
+                          href={`tel:${inq.phone.replace(/[^\d+]/g, "")}`}
+                          className="hover:text-brand-brass underline decoration-white/20"
+                        >
+                          {inq.phone}
+                        </a>
                       </div>
                     ) : (
                       <div className="text-white/30">No direct phone provided</div>
