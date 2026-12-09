@@ -184,18 +184,23 @@ export default function RealEstatePage() {
                 key={project.slug}
                 className="bg-brand-ivory border border-brand-hairline rounded-[2px] overflow-hidden flex flex-col justify-between group"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal/5 border-b border-brand-hairline">
-                  <Image
-                    src={project.coverImage}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="navy">{project.status}</Badge>
+                <figure className="border-b border-brand-hairline">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal/5">
+                    <Image
+                      src={project.coverImage}
+                      alt={project.imageAlt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <Badge variant="navy">{project.status}</Badge>
+                    </div>
                   </div>
-                </div>
+                  <figcaption className="px-8 py-2.5 bg-white/70 text-[11px] text-brand-charcoal/65 font-light border-t border-brand-hairline/60">
+                    {project.imageCaption}
+                  </figcaption>
+                </figure>
 
                 <div className="p-8 space-y-4">
                   <div className="flex items-center justify-between text-xs text-brand-charcoal/60">
@@ -207,6 +212,10 @@ export default function RealEstatePage() {
                   </h3>
                   <p className="text-sm text-brand-charcoal/70 leading-relaxed font-light">
                     {project.summary}
+                  </p>
+                  <p className="text-xs text-brand-charcoal/75 bg-white/80 p-3 border border-brand-hairline rounded-[2px] leading-relaxed">
+                    <strong className="uppercase tracking-kicker text-[10px] text-brand-brass block mb-0.5">Outcome / Milestone</strong>
+                    {project.outcome}
                   </p>
                   <div className="pt-4 border-t border-brand-hairline">
                     <Link

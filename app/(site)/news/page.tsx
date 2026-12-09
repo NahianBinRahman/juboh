@@ -43,8 +43,10 @@ export default function NewsPage() {
             {categories.map((c) => (
               <button
                 key={c.value}
+                type="button"
+                aria-pressed={selectedCategory === c.value}
                 onClick={() => setSelectedCategory(c.value)}
-                className={`px-4 py-2 text-xs uppercase tracking-kicker font-medium rounded-[2px] transition-all duration-200 ${
+                className={`px-4 py-2 text-xs uppercase tracking-kicker font-medium rounded-[2px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass ${
                   selectedCategory === c.value
                     ? "bg-gradient-to-r from-[#B49360] via-[#C5A059] to-[#9E7F4E] text-white border border-[#D4AF37]/50 shadow-[0_2px_10px_rgba(180,147,96,0.3),inset_0_1px_0_rgba(255,255,255,0.4)]"
                     : "bg-white/80 backdrop-blur-sm border border-brand-hairline text-brand-charcoal/80 hover:border-brand-brass/60 hover:text-brand-brass hover:bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
@@ -57,6 +59,23 @@ export default function NewsPage() {
         </div>
 
         {/* Editorial Articles Directory */}
+        {filteredArticles.length === 0 ? (
+          <div className="p-16 text-center border border-dashed border-brand-hairline rounded-[2px] bg-white/60 space-y-4">
+            <p className="font-serif text-2xl text-brand-charcoal">
+              No Insights Found in This Category
+            </p>
+            <p className="text-sm text-brand-charcoal/65 max-w-md mx-auto font-light">
+              No published articles currently match &ldquo;{selectedCategory}&rdquo;. Reset the filter to view all corporate insights and announcements.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className="inline-flex items-center px-4 py-2 text-xs uppercase tracking-kicker font-semibold border border-brand-hairline bg-white hover:border-brand-brass text-brand-charcoal rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+            >
+              Reset Category Filter
+            </button>
+          </div>
+        ) : (
         <div className="divide-y divide-brand-hairline border-y border-brand-hairline bg-white/50">
           {filteredArticles.map((article) => (
             <article
@@ -111,6 +130,7 @@ export default function NewsPage() {
             </article>
           ))}
         </div>
+        )}
       </div>
 
       <QuietCta

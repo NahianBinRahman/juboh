@@ -13,9 +13,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Col 1: Brand & Motto */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block group focus:outline-none">
-              <span className="font-serif tracking-[0.15em] text-3xl font-normal text-white">
+            <Link
+              href="/"
+              className="inline-flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass rounded-[2px]"
+            >
+              <span className="font-serif tracking-[0.18em] text-3xl font-normal leading-none text-white">
                 {siteConfig.shortName}
+              </span>
+              <span className="text-[9px] tracking-[0.38em] uppercase font-sans font-medium text-brand-brass mt-1.5">
+                COMPANIES
               </span>
             </Link>
 
@@ -27,35 +33,30 @@ export function Footer() {
               Building What&apos;s Next.
             </p>
 
-            <div className="flex items-center gap-3 pt-2 text-white/70">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-full bg-white/5 hover:bg-brand-brass hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-full bg-white/5 hover:bg-brand-brass hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-2 rounded-full bg-white/5 hover:bg-brand-brass hover:text-white transition-colors"
-                aria-label="YouTube"
-              >
-                <Youtube className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            {siteConfig.socialLinks.length > 0 && (
+              <div className="flex items-center gap-3 pt-2 text-white/70">
+                {siteConfig.socialLinks.map((social) => {
+                  const Icon =
+                    social.platform === "linkedin"
+                      ? Linkedin
+                      : social.platform === "instagram"
+                      ? Instagram
+                      : Youtube;
+                  return (
+                    <a
+                      key={social.platform}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-2 rounded-full bg-white/5 hover:bg-brand-brass hover:text-white transition-colors"
+                      aria-label={social.label}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Col 2: Quick Links */}
@@ -114,8 +115,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/companies" className="hover:text-brand-brass transition-colors">
-                  Construction Management
+                <Link href="/services#construction-program-management" className="hover:text-brand-brass transition-colors">
+                  Construction Program Management
                 </Link>
               </li>
               <li>
@@ -148,12 +149,20 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-brand-brass shrink-0" />
-                <p>(888) 726-3264</p>
+                <a
+                  href={siteConfig.phoneHref}
+                  className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+                >
+                  {siteConfig.phoneDisplay}
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-brand-brass shrink-0" />
-                <a href="mailto:info@jalenuboh.com" className="hover:text-white transition-colors">
-                  info@jalenuboh.com
+                <a
+                  href={`mailto:${siteConfig.inquiryEmail}`}
+                  className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+                >
+                  {siteConfig.inquiryEmail}
                 </a>
               </div>
             </div>
@@ -162,13 +171,19 @@ export function Footer() {
 
         {/* Bottom Attribution & Legal Row */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/50 gap-4">
-          <p>© {currentYear} {siteConfig.shortName}. All rights reserved.</p>
+          <p>© {currentYear} {siteConfig.name}. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link
+              href="/privacy"
+              className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+            >
               Privacy Policy
             </Link>
             <span className="text-white/20">•</span>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link
+              href="/terms"
+              className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+            >
               Terms of Service
             </Link>
           </div>

@@ -11,7 +11,9 @@ import { InsightsSection } from "@/components/sections/insights-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | ${siteConfig.displayTagline}`,
+  title: {
+    absolute: `${siteConfig.name} | ${siteConfig.displayTagline}`,
+  },
   description: siteConfig.description,
 };
 

@@ -14,6 +14,7 @@ import {
   deleteInquiry,
 } from "./store";
 import { sendInquiryNotification } from "@/lib/email";
+import { siteConfig } from "@/lib/site-config";
 
 export interface InquiryActionResult {
   success: boolean;
@@ -67,7 +68,7 @@ export async function submitInquiryAction(
     const fieldErrors = validation.error.flatten().fieldErrors;
     return {
       success: false,
-      message: "Please correct the highlighted fields before transmitting.",
+      message: "Please review and correct the highlighted fields before sending your inquiry.",
       errors: fieldErrors,
     };
   }
@@ -77,7 +78,13 @@ export async function submitInquiryAction(
     const inquiry = await createInquiry(validation.data);
 
     // 5. Send Transactional Notification
-    await sendInquiryNotification(inquiry);
+    const emailResult = await sendInquiryNotification(inquiry);
+    if (!emailResult.success) {
+      return {
+        success: false,
+        message: `We could not deliver your inquiry right now. Please try again, email ${siteConfig.inquiryEmail} directly, or call ${siteConfig.phoneDisplay}.`,
+      };
+    }
 
     // 6. Revalidate admin inquiries view
     revalidatePath("/admin/inquiries");
@@ -86,13 +93,13 @@ export async function submitInquiryAction(
     return {
       success: true,
       referenceCode: inquiry.referenceCode,
-      message: `Your inquiry has been recorded under Reference #${inquiry.referenceCode}. Our executive office will review and respond promptly.`,
+      message: `Reference #${inquiry.referenceCode} has been recorded. Our team will review your inquiry and respond promptly.`,
     };
   } catch (error) {
     console.error("[Inquiry Submission Failure]", error);
     return {
       success: false,
-      message: "An institutional communication gateway timeout occurred. Please try again or email inquiries@juboh.com directly.",
+      message: `We could not deliver your inquiry right now. Please try again in a moment, email ${siteConfig.inquiryEmail} directly, or call ${siteConfig.phoneDisplay}.`,
     };
   }
 }

@@ -4,13 +4,23 @@ export interface NavItem {
   description?: string;
 }
 
+export interface SocialLinkItem {
+  platform: "linkedin" | "instagram" | "youtube";
+  label: string;
+  href: string;
+}
+
 export const siteConfig = {
-  name: "JUBOH Companies International",
+  name: "JUBOH Companies",
+  legalEntityName: "JUBOH Companies International",
   shortName: "JUBOH",
   tagline: "BUILDING AN EXCEPTIONAL FUTURE, TOGETHER!",
   displayTagline: "Building an Exceptional Future, Together.",
   brandStatement: "BUILDING AN EXCEPTIONAL FUTURE, TOGETHER!",
   inquiryEmail: "inquiries@juboh.com",
+  phoneDisplay: "(888) 726-8264",
+  phoneHref: "tel:+18887268264",
+  socialLinks: [] as SocialLinkItem[],
   description:
     "JUBOH Companies International is a privately held enterprise advancing real estate development, business strategy, government contracting, strategic investments, executive education, and community impact across the United States and select international markets.",
   primaryNavigation: [
@@ -28,7 +38,7 @@ export const siteConfig = {
   ] as NavItem[],
   primaryCta: {
     title: "WORK WITH US",
-    href: "/contact",
+    href: "/contact#inquiry-form",
   },
   operatingDisciplines: [
     {

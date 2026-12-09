@@ -17,7 +17,7 @@ export function EcosystemSection() {
     {
       name: "JUBOH CONSTRUCTION",
       description: "Construction program management and owner's representation.",
-      href: "/companies",
+      href: "/services#construction-program-management",
       dark: false,
       icon: HardHat,
     },

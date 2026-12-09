@@ -59,7 +59,7 @@ export default function AboutPage() {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5 shadow-sm">
                 <Image
                   src="/media/preview-hero-architecture.jpg"
-                  alt="JUBOH Corporate Architecture"
+                  alt="Modern commercial building facade representing JUBOH Companies International development and advisory operations"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -76,36 +76,44 @@ export default function AboutPage() {
               />
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-normal leading-[1.14] text-brand-charcoal text-balance">
-                Built to belong in the room with institutional partners.
+                Serving institutional partners with integrated development and advisory delivery.
               </h2>
 
               <p className="text-base sm:text-lg font-light text-brand-charcoal/85 leading-relaxed font-sans">
-                The reference point for JUBOH is not a consulting startup or online coaching funnel. We operate in the tradition of premier diversified real estate developers, private capital platforms, and multi-disciplinary operating enterprises.
+                JUBOH Companies International serves commercial banks, institutional investors, municipal authorities, universities, and corporate leaders—delivering real estate development, construction program management, capital advisory, and government contracting under unified accountability.
               </p>
 
               <div className="space-y-4 text-sm text-brand-charcoal/75 leading-relaxed font-normal max-w-[65ch]">
                 <p>
-                  Rather than fragmenting operations across disjointed entities, JUBOH coordinates development, strategic capital advisory, and public contracting under a unified corporate leadership standard.
+                  Rather than fragmenting delivery across disconnected vendors, JUBOH coordinates site assembly, entitlements, capital structuring, owner&apos;s representation, and public-sector compliance within a single multidisciplinary enterprise.
                 </p>
                 <p>
-                  Our partners include commercial banks, institutional real estate funds, city municipal authorities, universities, and sophisticated corporate clients who require proven capacity and disciplined execution.
+                  Every mandate is structured around disciplined underwriting, transparent schedule and cost controls, and measurable civic benefit for the communities where our partners build and invest.
                 </p>
               </div>
 
               <div className="pt-4 flex flex-wrap gap-6 items-center border-t border-brand-hairline">
                 <Link
-                  href="/companies"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-kicker font-semibold text-brand-charcoal hover:text-brand-brass transition-colors"
+                  href="/leadership"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-kicker font-semibold text-brand-brass hover:text-brand-charcoal transition-colors"
                 >
-                  <span>Explore Operating Disciplines</span>
+                  <span>Meet Our Leadership</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <span className="text-brand-charcoal/20">•</span>
                 <Link
-                  href="/leadership"
+                  href="/services"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-kicker font-semibold text-brand-charcoal hover:text-brand-brass transition-colors"
                 >
-                  <span>Executive Governance</span>
+                  <span>Explore Client Services</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <span className="text-brand-charcoal/20">•</span>
+                <Link
+                  href="/companies"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-kicker font-semibold text-brand-charcoal hover:text-brand-brass transition-colors"
+                >
+                  <span>Operating Companies Directory</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -176,6 +184,8 @@ export default function AboutPage() {
         description="For institutional partnerships, capital inquiries, or strategic development consultations, our leadership team is available for confidential dialogue."
         primaryCtaText="Start a Conversation"
         primaryCtaHref="/contact"
+        secondaryCtaText="Meet Our Leadership"
+        secondaryCtaHref="/leadership"
       />
     </div>
   );

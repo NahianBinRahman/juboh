@@ -1,25 +1,111 @@
 import * as React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ServiceIntro } from "@/components/sections/service-intro";
 import { EditorialKicker } from "@/components/sections/editorial-kicker";
 import { QuietCta } from "@/components/sections/quiet-cta";
-import { operatingDisciplines } from "@/lib/content";
-import { ArrowRight, CheckCircle2, Shield, Building2, Briefcase, Landmark, GraduationCap, HeartHandshake } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  HardHat,
+  Briefcase,
+  Landmark,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Services & Capabilities",
+  title: "Services & Client Capabilities",
   description:
-    "Explore the comprehensive professional services, real estate development capabilities, capital advisory, and government contracting delivered by JUBOH Companies International.",
+    "Explore the client-facing services offered by JUBOH Companies International across real estate development, construction program management, capital advisory, and government contracting.",
 };
 
-const serviceIcons: Record<string, React.ElementType> = {
-  "real-estate": Building2,
-  advisory: Briefcase,
-  "government-contracting": Landmark,
-  "executive-education": GraduationCap,
-  foundation: HeartHandshake,
-};
+const clientServices = [
+  {
+    slug: "real-estate",
+    tagline: "Master-Development & Built Environments",
+    title: "Real Estate Development",
+    description:
+      "End-to-end site assembly, municipal entitlements, development financing, and delivery for mixed-use, residential, commercial, and institutional projects.",
+    deliverables: [
+      "Site identification, feasibility & land assembly",
+      "Zoning entitlements & municipal stakeholder alignment",
+      "Capital stack structuring & development stewardship",
+    ],
+    href: "/real-estate",
+    ctaLabel: "Explore Real Estate Services",
+    icon: Building2,
+  },
+  {
+    slug: "construction-program-management",
+    tagline: "Owner's Representation & Controls",
+    title: "Construction Program Management",
+    description:
+      "Dedicated owner's representation, pre-construction oversight, contractor coordination, cost and schedule controls, and risk mitigation from pre-design through commissioning.",
+    deliverables: [
+      "Owner's representation & A/E team coordination",
+      "GMP/bid evaluation, cost control & change-order review",
+      "Milestone scheduling, QA/QC & safety compliance",
+    ],
+    href: "#construction-program-management",
+    ctaLabel: "View Program Management Scope",
+    icon: HardHat,
+  },
+  {
+    slug: "advisory",
+    tagline: "Institutional Strategy & Capital Architecture",
+    title: "Business Strategy & Capital Advisory",
+    description:
+      "Quantitative underwriting, capital formation strategy, public-private partnership (P3) structuring, and portfolio advisory for corporate, institutional, and private clients.",
+    deliverables: [
+      "Debt & equity capital structuring",
+      "Development feasibility & underwriting analysis",
+      "Public-private partnership (P3) frameworks",
+    ],
+    href: "/advisory",
+    ctaLabel: "Explore Advisory Services",
+    icon: Briefcase,
+  },
+  {
+    slug: "government-contracting",
+    tagline: "Public-Sector Delivery & Compliance",
+    title: "Government Contracting",
+    description:
+      "Federal, state, and municipal contracting execution, capture strategy, regulatory compliance, and turnkey infrastructure and facility program support.",
+    deliverables: [
+      "Public-sector capture & procurement strategy",
+      "Federal & municipal compliance governance",
+      "Prime & joint-venture program delivery",
+    ],
+    href: "/government-contracting",
+    ctaLabel: "Explore Government Contracting",
+    icon: Landmark,
+  },
+];
+
+const constructionScopePillars = [
+  {
+    title: "Pre-Construction & Procurement Oversight",
+    description:
+      "Constructability reviews, value engineering, RFP/bid leveling, and general contractor selection structured to protect project budgets before groundbreak.",
+  },
+  {
+    title: "Cost, Schedule & Draw Controls",
+    description:
+      "Independent monthly draw verification, critical-path schedule tracking, contingency management, and rigorous change-order auditing.",
+  },
+  {
+    title: "Field Quality & Stakeholder Reporting",
+    description:
+      "Consistent site observation, municipal inspection coordination, and executive dashboard reporting for institutional owners, lenders, and public agencies.",
+  },
+  {
+    title: "Commissioning & Asset Closeout",
+    description:
+      "Punch-list verification, warranty documentation, certificate-of-occupancy coordination, and seamless operational turnover.",
+  },
+];
 
 const deliveryMethodology = [
   {
@@ -52,38 +138,37 @@ export default function ServicesPage() {
   return (
     <div>
       <ServiceIntro
-        kicker="Enterprise Capabilities"
-        title="Comprehensive Services & Strategic Solutions"
-        description="JUBOH Companies International integrates real estate development, capital advisory, government contracting, and leadership education into a unified operating standard."
+        kicker="Client Services"
+        title="Services Built Around Institutional Delivery"
+        description="Clients engage JUBOH Companies International for real estate development, construction program management, business strategy and capital advisory, and government contracting."
       />
 
-      {/* Core Services Overview */}
+      {/* Core Client-Facing Services */}
       <section className="py-16 sm:py-20 bg-white border-b border-brand-hairline">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
             <div className="lg:col-span-8 space-y-4">
               <EditorialKicker
-                label="Integrated Approach"
-                tagline="End-to-End Delivery for Complex Initiatives"
+                label="What Clients Hire Us For"
+                tagline="Four Core Client Engagements"
               />
               <h2 className="font-serif text-3xl sm:text-4xl text-brand-charcoal font-normal leading-[1.18]">
-                Multidisciplinary capabilities designed for scale, resilience, and civic impact.
+                Integrated services coordinated under single-point accountability.
               </h2>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm sm:text-base text-brand-charcoal/80 font-light leading-relaxed">
-                Rather than treating development, capital, and public engagement as separate silos, JUBOH coordinates these vital disciplines under a single enterprise standard.
+                Each service can be retained independently or combined across the full lifecycle of a real estate, capital, or public-sector initiative.
               </p>
             </div>
           </div>
 
-          {/* Service Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {operatingDisciplines.map((item) => {
-              const Icon = serviceIcons[item.slug] || Shield;
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {clientServices.map((service) => {
+              const Icon = service.icon;
               return (
                 <div
-                  key={item.slug}
+                  key={service.slug}
                   className="bg-brand-ivory/60 border border-brand-hairline p-7 sm:p-8 rounded-[2px] flex flex-col justify-between hover:border-brand-brass/50 transition-all group"
                 >
                   <div className="space-y-5">
@@ -93,29 +178,29 @@ export default function ServicesPage() {
 
                     <div className="space-y-2">
                       <p className="text-[10px] uppercase tracking-kicker text-brand-brass font-semibold">
-                        {item.tagline}
+                        {service.tagline}
                       </p>
                       <h3 className="font-serif text-2xl text-brand-charcoal font-normal">
-                        {item.name}
+                        {service.title}
                       </h3>
                     </div>
 
                     <p className="text-xs sm:text-sm text-brand-charcoal/75 font-light leading-relaxed">
-                      {item.summary}
+                      {service.description}
                     </p>
 
-                    <div className="pt-2 border-t border-brand-hairline/60">
+                    <div className="pt-3 border-t border-brand-hairline/60">
                       <p className="text-[10px] uppercase tracking-kicker text-brand-charcoal/60 font-medium mb-2.5">
-                        Core Capabilities
+                        Key Engagement Deliverables
                       </p>
                       <ul className="space-y-1.5">
-                        {item.capabilities.slice(0, 3).map((cap) => (
+                        {service.deliverables.map((item) => (
                           <li
-                            key={cap}
+                            key={item}
                             className="flex items-start gap-2 text-xs text-brand-charcoal/80 font-light"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-brand-brass shrink-0 mt-0.5" />
-                            <span>{cap}</span>
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
@@ -124,10 +209,10 @@ export default function ServicesPage() {
 
                   <div className="pt-6 mt-6 border-t border-brand-hairline">
                     <Link
-                      href={item.href}
+                      href={service.href}
                       className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal hover:text-brand-brass transition-colors"
                     >
-                      <span>Explore Practice</span>
+                      <span>{service.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -138,8 +223,73 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Dedicated Destination: Construction Program Management */}
+      <section
+        id="construction-program-management"
+        className="scroll-mt-28 py-20 sm:py-24 bg-brand-ivory border-b border-brand-hairline"
+      >
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <EditorialKicker
+                label="Construction Program Management"
+                tagline="Owner's Representation & Delivery Controls"
+              />
+              <h2 className="font-serif text-3xl sm:text-4xl text-brand-charcoal font-normal leading-[1.16]">
+                Protecting budget, schedule, and quality from pre-construction to closeout.
+              </h2>
+              <p className="text-sm sm:text-base text-brand-charcoal/80 font-light leading-relaxed">
+                As owner&apos;s representative and program manager, JUBOH Companies International acts exclusively in the owner&apos;s interest—coordinating architects, engineers, general contractors, and municipal inspectors to keep complex commercial and civic builds on schedule and on budget.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {constructionScopePillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="p-4 bg-white border border-brand-hairline rounded-[2px] space-y-1.5"
+                  >
+                    <h3 className="font-serif text-base text-brand-charcoal font-normal">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs text-brand-charcoal/70 font-light leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <Button asChild variant="default" size="lg">
+                  <Link href="/contact">
+                    <span>Engage Construction Program Management</span>
+                    <ArrowRight className="w-3.5 h-3.5 ml-2" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <figure className="space-y-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5 shadow-sm">
+                  <Image
+                    src="/media/preview-construction-site.jpg"
+                    alt="Active multi-story commercial construction site illustrating structural oversight and program management"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
+                <figcaption className="text-xs text-brand-charcoal/60 font-light">
+                  Representative construction oversight workflow: independent schedule controls, contractor coordination, and site quality assurance.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Institutional Delivery Methodology */}
-      <section className="py-16 sm:py-24 bg-brand-ivory border-b border-brand-hairline">
+      <section className="py-16 sm:py-24 bg-white border-b border-brand-hairline">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-12 sm:mb-16 space-y-3">
             <EditorialKicker label="Delivery Standards" />
@@ -155,7 +305,7 @@ export default function ServicesPage() {
             {deliveryMethodology.map((m) => (
               <div
                 key={m.step}
-                className="bg-white border border-brand-hairline p-6 sm:p-7 rounded-[2px] space-y-4"
+                className="bg-brand-ivory/50 border border-brand-hairline p-6 sm:p-7 rounded-[2px] space-y-4"
               >
                 <span className="font-serif text-3xl font-light text-brand-brass block">
                   {m.step}
@@ -176,10 +326,10 @@ export default function ServicesPage() {
       <QuietCta
         kicker="Initiate an Engagement"
         title="Consult with our Advisory & Development Teams"
-        description="Discuss your project parameters, capital structure, or municipal program requirements with JUBOH's senior leadership."
+        description="Discuss your project parameters, capital structure, or municipal program requirements with JUBOH's leadership."
         primaryCtaText="Contact Our Office"
         primaryCtaHref="/contact"
-        secondaryCtaText="Review Operating Companies"
+        secondaryCtaText="View Operating Companies Directory"
         secondaryCtaHref="/companies"
       />
     </div>

@@ -18,7 +18,7 @@ export function ServicesSection() {
       title: "Construction Program Management",
       description: "Owner's representation, program oversight, cost and schedule management, and risk mitigation.",
       image: "/media/preview-construction-site.jpg",
-      href: "/companies",
+      href: "/services#construction-program-management",
       icon: HardHat,
     },
     {

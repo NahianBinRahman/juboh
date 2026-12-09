@@ -76,8 +76,10 @@ export function InsightsSection() {
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs transition-all font-medium ${
+              className={`px-4 py-1.5 rounded-full text-xs transition-all font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass ${
                 activeCategory === cat
                   ? "bg-brand-charcoal text-white shadow-sm"
                   : "bg-white text-brand-charcoal/70 border border-brand-hairline hover:border-brand-brass/60"
@@ -89,6 +91,23 @@ export function InsightsSection() {
         </div>
 
         {/* 3 Articles Grid - Staggered */}
+        {filteredArticles.length === 0 ? (
+          <div className="p-10 text-center bg-white border border-dashed border-brand-hairline rounded-[2px] space-y-3">
+            <p className="font-serif text-xl text-brand-charcoal">
+              No Insights Listed Under &ldquo;{activeCategory}&rdquo;
+            </p>
+            <p className="text-xs text-brand-charcoal/65 max-w-md mx-auto font-light">
+              No featured insights currently match this category. Reset the filter to view all published perspectives.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("All")}
+              className="inline-flex items-center px-4 py-1.5 text-[11px] uppercase tracking-kicker font-semibold border border-brand-hairline bg-[#FAF8F5] hover:border-brand-brass text-brand-charcoal rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+            >
+              Show All Insights
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filteredArticles.map((article) => (
             <Link
@@ -117,6 +136,7 @@ export function InsightsSection() {
             </Link>
           ))}
         </div>
+        )}
 
         {/* Bottom CTA Button */}
         <div className="section-header pt-2 flex justify-start">

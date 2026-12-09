@@ -20,25 +20,34 @@ export function ProjectsSection() {
 
   const projects = [
     {
-      title: "Mixed-Use Development",
-      location: "ATLANTA, GA",
+      title: "Mixed-Use Urban Infill Development",
+      location: "Southeastern Metropolitan Corridor",
+      role: "Master Developer",
+      status: "Planning & Entitlements",
       category: "Mixed-Use",
       image: "/media/preview-real-estate.jpg",
+      alt: "Mixed-use urban infill development exterior with residential upper levels and ground-floor retail",
       href: "/projects/urban-mixed-use-development",
     },
     {
-      title: "Educational Facility",
-      location: "ATLANTA, GA",
+      title: "Institutional Strategic Campus Advisory",
+      location: "Major Academic & Medical District",
+      role: "Strategic Capital Advisor",
+      status: "Active Advisory",
       category: "Institutional",
-      image: "/media/preview-community-foundation.jpg",
+      image: "/media/preview-capital-advisory.jpg",
+      alt: "Institutional capital advisory and real estate portfolio planning for higher education campus",
       href: "/projects/institutional-campus-advisory",
     },
     {
-      title: "Public Infrastructure",
-      location: "SOUTHEAST U.S.",
+      title: "Municipal Infrastructure Program Support",
+      location: "Regional Public Works Jurisdiction",
+      role: "Program Management Support",
+      status: "Procurement Phase",
       category: "Government",
       image: "/media/preview-hero-architecture.jpg",
-      href: "/projects",
+      alt: "Civic and municipal building complex representing public infrastructure program management",
+      href: "/projects/municipal-infrastructure-support",
     },
   ];
 
@@ -76,8 +85,10 @@ export function ProjectsSection() {
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs transition-all font-medium ${
+              className={`px-4 py-1.5 rounded-full text-xs transition-all font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass ${
                 activeCategory === cat
                   ? "bg-brand-charcoal text-white shadow-sm"
                   : "bg-white text-brand-charcoal/70 border border-brand-hairline hover:border-brand-brass/60"
@@ -89,6 +100,23 @@ export function ProjectsSection() {
         </div>
 
         {/* 3 Projects Grid - Staggered */}
+        {filteredProjects.length === 0 ? (
+          <div className="p-10 text-center bg-white border border-dashed border-brand-hairline rounded-[2px] space-y-3">
+            <p className="font-serif text-xl text-brand-charcoal">
+              No Featured Projects in &ldquo;{activeCategory}&rdquo;
+            </p>
+            <p className="text-xs text-brand-charcoal/65 max-w-md mx-auto font-light">
+              No public case studies are currently listed under this filter. Reset the filter to view all featured initiatives.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("All")}
+              className="inline-flex items-center px-4 py-1.5 text-[11px] uppercase tracking-kicker font-semibold border border-brand-hairline bg-[#FAF8F5] hover:border-brand-brass text-brand-charcoal rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass"
+            >
+              Show All Projects
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
             <Link
@@ -99,29 +127,33 @@ export function ProjectsSection() {
               <div className="img-unmask-container relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal/5">
                 <Image
                   src={project.image}
-                  alt={project.title}
+                  alt={project.alt}
                   fill
                   className="img-unmask-reveal object-cover group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
 
-              <div className="p-4 sm:p-5 flex items-center justify-between">
+              <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-serif text-lg text-brand-charcoal font-medium group-hover:text-brand-brass transition-colors">
+                  <p className="text-[10px] text-brand-brass uppercase tracking-wider font-semibold">
+                    {project.status} · {project.role}
+                  </p>
+                  <h3 className="font-serif text-lg text-brand-charcoal font-medium group-hover:text-brand-brass transition-colors mt-0.5">
                     {project.title}
                   </h3>
                   <p className="text-[11px] text-brand-charcoal/60 uppercase tracking-wider font-sans mt-0.5">
                     {project.location}
                   </p>
                 </div>
-                <div className="p-2 rounded-full border border-brand-hairline text-brand-charcoal/60 group-hover:border-brand-brass group-hover:text-brand-brass transition-colors">
+                <div className="p-2 rounded-full border border-brand-hairline text-brand-charcoal/60 group-hover:border-brand-brass group-hover:text-brand-brass transition-colors shrink-0">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
             </Link>
           ))}
         </div>
+        )}
 
         {/* Bottom CTA Button */}
         <div className="section-header pt-2 flex justify-start">

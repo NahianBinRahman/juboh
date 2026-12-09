@@ -1,47 +1,34 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, FolderKanban, Layers, UserPlus, ArrowRight, CheckCircle2 } from "lucide-react";
+import { submitInquiryAction, InquiryActionResult } from "@/lib/inquiries/actions";
+import { INQUIRY_TYPES } from "@/lib/inquiries/schema";
+import { siteConfig } from "@/lib/site-config";
+import {
+  MessageSquare,
+  FolderKanban,
+  Layers,
+  UserPlus,
+  ArrowRight,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 
 export function ContactSection() {
-  const [submitted, setSubmitted] = React.useState(false);
-  const [loading, setLoading] = React.useState(false);
-  const [formData, setFormData] = React.useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    organization: "",
-    message: "",
-  });
+  const [state, formAction, isPending] = useActionState<InquiryActionResult | null, FormData>(
+    submitInquiryAction,
+    null
+  );
+  const [mountTime, setMountTime] = React.useState<number | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      const res = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: `${formData.firstName} ${formData.lastName}`.trim(),
-          email: formData.email,
-          organization: formData.organization,
-          discipline: "General Inquiry",
-          inquiryType: "General",
-          message: formData.message,
-        }),
-      });
-      if (res.ok) {
-        setSubmitted(true);
-      }
-    } catch {
-      // Graceful fallback
-      setSubmitted(true);
-    } finally {
-      setLoading(false);
-    }
-  };
+  React.useEffect(() => {
+    setMountTime(Date.now());
+  }, []);
 
   const contactOptions = [
     {
@@ -72,7 +59,7 @@ export function ContactSection() {
       <div className="absolute inset-y-0 left-0 w-full lg:w-1/2 z-0 opacity-20 pointer-events-none">
         <Image
           src="/media/preview-contact-lounge.jpg"
-          alt="JUBOH Office"
+          alt="JUBOH Companies International office lounge"
           fill
           className="object-cover"
         />
@@ -122,94 +109,153 @@ export function ContactSection() {
 
           {/* Right Column: Contact Form Card */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end slide-from-right">
-            <div className="w-full max-w-lg bg-white p-6 sm:p-8 rounded-[2px] border border-brand-hairline shadow-md space-y-4 card-hover-lift">
-              <h3 className="font-serif text-xl sm:text-2xl text-brand-charcoal font-medium">
-                Send Us a Message
-              </h3>
+            <div className="w-full max-w-lg bg-white p-6 sm:p-7 rounded-[2px] border border-brand-hairline shadow-md space-y-4 card-hover-lift">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl text-brand-charcoal font-medium">
+                  Send Us an Inquiry
+                </h3>
+                <Link
+                  href="/contact#inquiry-form"
+                  className="text-[11px] font-medium text-brand-brass hover:text-brand-charcoal underline underline-offset-4 transition-colors"
+                >
+                  Full Inquiry Form
+                </Link>
+              </div>
 
-              {submitted ? (
-                <div className="p-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-[2px] space-y-2 text-center">
-                  <CheckCircle2 className="w-8 h-8 mx-auto text-emerald-600" />
-                  <p className="font-serif text-lg font-medium">Thank You</p>
-                  <p className="text-xs text-emerald-700">
-                    Your inquiry has been received. Our executive office will review and respond shortly.
+              {state?.success ? (
+                <div className="p-6 bg-brand-ivory border border-brand-brass/40 text-brand-charcoal rounded-[2px] space-y-2 text-center">
+                  <CheckCircle2 className="w-8 h-8 mx-auto text-brand-brass" />
+                  <p className="font-serif text-xl font-medium">Your inquiry was submitted.</p>
+                  <p className="text-xs text-brand-charcoal/75 leading-relaxed">
+                    {state.message}
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3">
+                <form action={formAction} className="space-y-3">
+                  {/* Anti-spam hidden honeypot & speed timestamp */}
+                  <div className="hidden opacity-0 pointer-events-none absolute -left-[9999px]" aria-hidden="true">
+                    <input type="text" name="website_url_hp" tabIndex={-1} autoComplete="off" />
+                  </div>
+                  <input
+                    type="hidden"
+                    name="timestamp_start"
+                    value={mountTime ? mountTime.toString() : ""}
+                  />
+                  <input type="hidden" name="inquiryType" value={INQUIRY_TYPES[7]} />
+
+                  {state?.message && !state.success && (
+                    <div
+                      role="alert"
+                      className="p-3 bg-red-50 border border-red-200 text-red-900 rounded-[2px] flex items-start gap-2.5 text-[11px]"
+                    >
+                      <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                      <div className="space-y-0.5">
+                        <p className="font-medium">{state.message}</p>
+                        <p className="text-red-800/80">
+                          Need direct help? Email{" "}
+                          <a href={`mailto:${siteConfig.inquiryEmail}`} className="underline">
+                            {siteConfig.inquiryEmail}
+                          </a>{" "}
+                          or call{" "}
+                          <a href={siteConfig.phoneHref} className="underline">
+                            {siteConfig.phoneDisplay}
+                          </a>
+                          .
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-sans font-medium text-brand-charcoal/80">
-                        First Name *
+                      <label htmlFor="home-fullName" className="text-[11px] font-sans font-medium text-brand-charcoal/80">
+                        Full Name *
                       </label>
                       <input
+                        id="home-fullName"
+                        name="fullName"
                         type="text"
                         required
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                         className="w-full h-9 px-3 text-xs border border-brand-hairline rounded-[2px] focus:outline-none focus:border-brand-brass bg-[#FAF8F5]"
                       />
+                      {state?.errors?.fullName && (
+                        <p className="text-[10px] text-red-600">{state.errors.fullName[0]}</p>
+                      )}
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-sans font-medium text-brand-charcoal/80">
-                        Last Name *
+                      <label htmlFor="home-email" className="text-[11px] font-sans font-medium text-brand-charcoal/80">
+                        Email *
                       </label>
                       <input
-                        type="text"
+                        id="home-email"
+                        name="email"
+                        type="email"
                         required
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                         className="w-full h-9 px-3 text-xs border border-brand-hairline rounded-[2px] focus:outline-none focus:border-brand-brass bg-[#FAF8F5]"
                       />
+                      {state?.errors?.email && (
+                        <p className="text-[10px] text-red-600">{state.errors.email[0]}</p>
+                      )}
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-sans font-medium text-brand-charcoal/80">
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-9 px-3 text-xs border border-brand-hairline rounded-[2px] focus:outline-none focus:border-brand-brass bg-[#FAF8F5]"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-sans font-medium text-brand-charcoal/80">
+                    <label htmlFor="home-organization" className="text-[11px] font-sans font-medium text-brand-charcoal/80">
                       Organization
                     </label>
                     <input
+                      id="home-organization"
+                      name="organization"
                       type="text"
-                      value={formData.organization}
-                      onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                       className="w-full h-9 px-3 text-xs border border-brand-hairline rounded-[2px] focus:outline-none focus:border-brand-brass bg-[#FAF8F5]"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-sans font-medium text-brand-charcoal/80">
-                      How can we help?
+                    <label htmlFor="home-message" className="text-[11px] font-sans font-medium text-brand-charcoal/80">
+                      How can we help? *
                     </label>
                     <textarea
+                      id="home-message"
+                      name="message"
                       rows={3}
                       required
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      minLength={15}
                       className="w-full p-2.5 text-xs border border-brand-hairline rounded-[2px] focus:outline-none focus:border-brand-brass bg-[#FAF8F5] resize-none"
                     />
+                    {state?.errors?.message && (
+                      <p className="text-[10px] text-red-600">{state.errors.message[0]}</p>
+                    )}
                   </div>
+
+                  <p className="text-[10px] text-brand-charcoal/65 leading-relaxed">
+                    We use the details you provide to review, route, and respond to your inquiry. See our{" "}
+                    <Link
+                      href="/privacy"
+                      className="text-brand-navy font-medium underline underline-offset-2 hover:text-brand-brass"
+                    >
+                      Privacy Policy
+                    </Link>
+                    . Please leave out passwords, payment details, government ID numbers, and confidential project documents.
+                  </p>
 
                   <Button
                     type="submit"
-                    disabled={loading}
+                    disabled={isPending}
                     variant="default"
-                    className="w-full h-11 text-xs tracking-kicker mt-2"
+                    className="w-full h-10 text-xs tracking-kicker mt-1"
                   >
-                    <span>{loading ? "SENDING..." : "SEND MESSAGE"}</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                    {isPending ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                        <span>SENDING...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>SEND INQUIRY</span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                      </>
+                    )}
                   </Button>
                 </form>
               )}

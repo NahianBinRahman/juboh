@@ -159,9 +159,11 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     title: "Mixed-Use Urban Infill Development",
     discipline: "Real Estate Development",
     disciplineSlug: "real-estate",
-    role: "Master Developer",
+    role: "Master Developer & Owner's Representative",
     location: "Southeastern Metropolitan Corridor",
     status: "Planning & Entitlements",
+    outcome:
+      "Completed preliminary site feasibility, transit-oriented master plan alignment, and stakeholder workshop framework in preparation for municipal entitlement submission.",
     summary:
       "A sustainable urban infill project combining multi-family residential units, neighborhood ground-floor retail, and public civic plazas.",
     overview: [
@@ -182,9 +184,25 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       "Verification Status": "Internal Record — Client Release Pending",
     },
     coverImage: "/media/preview-real-estate.jpg",
+    imageAlt:
+      "Mixed-use urban infill development exterior with residential upper levels, ground-floor retail frontage, and landscaped public plaza",
+    imageCaption:
+      "Representative architectural massing illustrating pedestrian-scale streetscape design and ground-floor retail integration.",
     gallery: [
       "/media/preview-hero-architecture.jpg",
       "/media/preview-real-estate.jpg",
+    ],
+    galleryDetails: [
+      {
+        src: "/media/preview-hero-architecture.jpg",
+        alt: "Contemporary glass and stone commercial building facade illustrating urban infill architectural standards",
+        caption: "Exterior material palette and street-level architectural proportion.",
+      },
+      {
+        src: "/media/preview-real-estate.jpg",
+        alt: "Mixed-use residential and neighborhood retail block with landscaped pedestrian courtyard",
+        caption: "Integrated residential, retail, and public plaza orientation.",
+      },
     ],
     isVerified: true,
   },
@@ -196,6 +214,8 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     role: "Strategic Capital Advisor",
     location: "Major Academic & Medical District",
     status: "Active Advisory",
+    outcome:
+      "Delivered a multi-parcel asset valuation, debt-capacity evaluation, and P3 structuring roadmap to inform the institution's long-range capital plan.",
     summary:
       "Comprehensive capital planning and real estate portfolio advisory for a regional higher-education institution.",
     overview: [
@@ -216,9 +236,25 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       "Verification Status": "Protected under Institutional NDA",
     },
     coverImage: "/media/preview-capital-advisory.jpg",
+    imageAlt:
+      "Institutional capital advisory conference and architectural portfolio review for academic campus real estate planning",
+    imageCaption:
+      "Representative institutional advisory setting for multi-parcel feasibility and P3 capital structuring.",
     gallery: [
       "/media/preview-capital-advisory.jpg",
       "/media/preview-hero-architecture.jpg",
+    ],
+    galleryDetails: [
+      {
+        src: "/media/preview-capital-advisory.jpg",
+        alt: "Advisory leadership reviewing capital deployment models and campus facility plans",
+        caption: "Board-level capital capacity and public-private partnership evaluation.",
+      },
+      {
+        src: "/media/preview-hero-architecture.jpg",
+        alt: "Modern institutional campus structure illustrating long-term asset stewardship",
+        caption: "Target institutional facility benchmark for portfolio modernization.",
+      },
     ],
     isVerified: true,
   },
@@ -230,6 +266,8 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     role: "Program Management Support",
     location: "Regional Public Works Jurisdiction",
     status: "Procurement Phase",
+    outcome:
+      "Established procurement compliance protocols, milestone schedule reporting standards, and audit-readiness controls ahead of project execution.",
     summary:
       "Providing program administration, compliance monitoring, and construction oversight for municipal civic facilities.",
     overview: [
@@ -238,7 +276,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       "Strict cost control metrics and safety monitoring maintain audit readiness throughout all phases.",
     ],
     highlights: [
-      "100% compliance with municipal procurement regulations",
+      "Full compliance alignment with municipal procurement regulations",
       "Transparent dashboard reporting for public-sector decision makers",
       "Rigorous on-site labor and environmental standard enforcement",
     ],
@@ -250,9 +288,25 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       "Verification Status": "Public Agency Record Pending Formal Execution",
     },
     coverImage: "/media/preview-hero-architecture.jpg",
+    imageAlt:
+      "Civic and municipal building complex representing public infrastructure program management and compliance oversight",
+    imageCaption:
+      "Representative municipal facility profile governed by audit-ready procurement and construction controls.",
     gallery: [
       "/media/preview-hero-architecture.jpg",
-      "/media/preview-real-estate.jpg",
+      "/media/preview-construction-site.jpg",
+    ],
+    galleryDetails: [
+      {
+        src: "/media/preview-hero-architecture.jpg",
+        alt: "Civic infrastructure complex illustrating completed institutional building standards",
+        caption: "Public-sector facility benchmark aligned with municipal governance requirements.",
+      },
+      {
+        src: "/media/preview-construction-site.jpg",
+        alt: "Active structural construction framing representing on-site schedule and safety oversight",
+        caption: "Field oversight and contractor compliance verification workflow.",
+      },
     ],
     isVerified: true,
   },

@@ -64,8 +64,10 @@ export default function ProjectsPage() {
             {disciplines.map((d) => (
               <button
                 key={d.value}
+                type="button"
+                aria-pressed={selectedDiscipline === d.value}
                 onClick={() => setSelectedDiscipline(d.value)}
-                className={`px-4 py-2 text-xs uppercase tracking-kicker font-medium rounded-[2px] transition-all duration-200 ${
+                className={`px-4 py-2 text-xs uppercase tracking-kicker font-medium rounded-[2px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-brass ${
                   selectedDiscipline === d.value
                     ? "bg-gradient-to-r from-[#B49360] via-[#C5A059] to-[#9E7F4E] text-white border border-[#D4AF37]/50 shadow-[0_2px_10px_rgba(180,147,96,0.3),inset_0_1px_0_rgba(255,255,255,0.4)]"
                     : "bg-white/80 backdrop-blur-sm border border-brand-hairline text-brand-charcoal/80 hover:border-brand-brass/60 hover:text-brand-brass hover:bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
@@ -101,40 +103,64 @@ export default function ProjectsPage() {
                 key={project.slug}
                 className="bg-white border border-brand-hairline rounded-[2px] overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-md transition-shadow"
               >
-                {/* Cover Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal/5 border-b border-brand-hairline">
-                  <Image
-                    src={project.coverImage}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="navy">{project.discipline}</Badge>
+                {/* Cover Image with Descriptive Caption */}
+                <figure className="border-b border-brand-hairline">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal/5">
+                    <Image
+                      src={project.coverImage}
+                      alt={project.imageAlt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <Badge variant="navy">{project.discipline}</Badge>
+                    </div>
+                    <div className="absolute bottom-4 right-4">
+                      <Badge variant="default" className="bg-white/95 text-brand-charcoal">
+                        {project.status}
+                      </Badge>
+                    </div>
                   </div>
-                  <div className="absolute bottom-4 right-4">
-                    <Badge variant="default" className="bg-white/95 text-brand-charcoal">
-                      {project.status}
-                    </Badge>
-                  </div>
-                </div>
+                  <figcaption className="px-6 py-2.5 bg-brand-ivory/60 text-[11px] text-brand-charcoal/65 font-light border-t border-brand-hairline/60">
+                    {project.imageCaption}
+                  </figcaption>
+                </figure>
 
                 {/* Card Details */}
                 <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs text-brand-charcoal/60">
-                      <span>Role: <strong className="text-brand-charcoal">{project.role}</strong></span>
-                      <span>{project.location}</span>
+                    <div className="space-y-1 text-xs text-brand-charcoal/70 border-b border-brand-hairline/60 pb-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-brand-charcoal/55">Location:</span>
+                        <span className="font-medium text-brand-charcoal text-right">{project.location}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-brand-charcoal/55">JUBOH Role:</span>
+                        <span className="font-medium text-brand-charcoal text-right">{project.role}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-brand-charcoal/55">Status:</span>
+                        <span className="font-medium text-brand-brass text-right">{project.status}</span>
+                      </div>
                     </div>
 
                     <h3 className="font-serif text-2xl text-brand-charcoal group-hover:text-brand-brass transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-brand-charcoal/70 leading-relaxed font-light line-clamp-3">
+                    <p className="text-xs sm:text-sm text-brand-charcoal/70 leading-relaxed font-light">
                       {project.summary}
                     </p>
+
+                    <div className="p-3 bg-brand-ivory/70 border border-brand-hairline/80 rounded-[2px] space-y-1">
+                      <p className="text-[10px] uppercase tracking-kicker text-brand-brass font-semibold">
+                        Outcome / Milestone
+                      </p>
+                      <p className="text-xs text-brand-charcoal/80 font-light leading-relaxed">
+                        {project.outcome}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="pt-4 border-t border-brand-hairline">

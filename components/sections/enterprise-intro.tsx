@@ -25,7 +25,7 @@ export function EnterpriseIntro() {
       description:
         "Owner's representation, program oversight, cost and schedule management, and risk mitigation for complex projects.",
       image: "/media/preview-construction-site.jpg",
-      href: "/companies",
+      href: "/services#construction-program-management",
       icon: HardHat,
     },
     {

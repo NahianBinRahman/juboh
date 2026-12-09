@@ -3,10 +3,10 @@ import { Metadata } from "next";
 import { ServiceIntro } from "@/components/sections/service-intro";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/lib/site-config";
-import { Building2, Mail, MapPin, Globe, ShieldCheck } from "lucide-react";
+import { Building2, Mail, MapPin, Globe, ShieldCheck, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact & Institutional Inquiries | JUBOH Companies International",
+  title: "Contact & Institutional Inquiries",
   description:
     "Initiate confidential dialogue with JUBOH Companies International across real estate development, capital advisory, government contracting, and executive education.",
 };
@@ -59,6 +59,24 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
+                <Phone className="w-5 h-5 text-brand-brass shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-kicker text-brand-brass font-semibold">
+                    Telephone
+                  </p>
+                  <p className="text-sm text-brand-charcoal">
+                    Direct Office Line:{" "}
+                    <a
+                      href={siteConfig.phoneHref}
+                      className="font-medium text-brand-navy hover:text-brand-brass underline underline-offset-4 decoration-brand-hairline transition-colors"
+                    >
+                      {siteConfig.phoneDisplay}
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-brand-brass shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="text-[11px] uppercase tracking-kicker text-brand-brass font-semibold">
@@ -105,7 +123,7 @@ export default function ContactPage() {
           </div>
 
           {/* Form Column (Right) */}
-          <div className="lg:col-span-7">
+          <div id="inquiry-form" className="lg:col-span-7 scroll-mt-28">
             <ContactForm />
           </div>
         </div>

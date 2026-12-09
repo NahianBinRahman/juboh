@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { submitInquiryAction, InquiryActionResult } from "@/lib/inquiries/actions";
 import { INQUIRY_TYPES } from "@/lib/inquiries/schema";
+import { siteConfig } from "@/lib/site-config";
 import { CheckCircle2, AlertCircle, Loader2, ArrowRight } from "lucide-react";
 
 export function ContactForm() {
@@ -30,10 +31,10 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-kicker text-brand-brass font-semibold">
-            Institutional Receipt Confirmed
+            Confirmation
           </p>
           <h3 className="font-serif text-3xl text-brand-charcoal">
-            Communication Transmitted
+            Your inquiry was submitted.
           </h3>
           <p className="text-sm text-brand-charcoal/70 max-w-lg mx-auto leading-relaxed">
             {state.message}
@@ -89,10 +90,30 @@ export function ContactForm() {
       </div>
 
       {state?.message && !state.success && (
-        <div className="mt-6 p-4 bg-red-50 border border-red-200 text-red-900 rounded-[2px] flex items-start gap-3 text-xs">
+        <div
+          role="alert"
+          className="mt-6 p-4 bg-red-50 border border-red-200 text-red-900 rounded-[2px] flex items-start gap-3 text-xs"
+        >
           <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-          <div>
+          <div className="space-y-1">
             <p className="font-medium">{state.message}</p>
+            <p className="text-red-800/80">
+              If the issue persists, please email{" "}
+              <a
+                href={`mailto:${siteConfig.inquiryEmail}`}
+                className="underline font-medium hover:text-red-950"
+              >
+                {siteConfig.inquiryEmail}
+              </a>{" "}
+              or call{" "}
+              <a
+                href={siteConfig.phoneHref}
+                className="underline font-medium hover:text-red-950"
+              >
+                {siteConfig.phoneDisplay}
+              </a>
+              .
+            </p>
           </div>
         </div>
       )}
@@ -274,12 +295,20 @@ export function ContactForm() {
           )}
         </div>
 
-        {/* Institutional Privacy & Transmission Button */}
-        <div className="pt-2 space-y-4">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <p className="text-[11px] text-brand-charcoal/50 leading-relaxed max-w-md">
-              Communications are subject to enterprise non-disclosure standards and institutional record retention policies.
-            </p>
+        {/* Inline Privacy Notice & Submit Button */}
+        <div className="pt-2 space-y-4 border-t border-brand-hairline/70">
+          <p className="text-xs text-brand-charcoal/70 leading-relaxed">
+            We use the details you provide to review, route, and respond to your inquiry. See our{" "}
+            <Link
+              href="/privacy"
+              className="text-brand-navy font-medium underline underline-offset-4 decoration-brand-brass/60 hover:text-brand-brass transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            . Please leave out passwords, payment details, government ID numbers, and confidential project documents.
+          </p>
+
+          <div className="flex justify-end">
             <Button
               type="submit"
               variant="default"
@@ -290,11 +319,11 @@ export function ContactForm() {
               {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Transmitting...
+                  Sending...
                 </>
               ) : (
                 <>
-                  Transmit Enterprise Inquiry
+                  Send Inquiry
                   <ArrowRight className="w-3.5 h-3.5 ml-2" />
                 </>
               )}

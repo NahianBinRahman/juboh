@@ -25,6 +25,12 @@ export type ProjectStatus =
   | "In Development"
   | "Completed";
 
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
@@ -33,12 +39,16 @@ export interface ProjectCaseStudy {
   role: string;
   location: string;
   status: ProjectStatus;
+  outcome: string;
   summary: string;
   overview: string[];
   highlights: string[];
   specifications: Record<string, string>;
   coverImage: string;
+  imageAlt: string;
+  imageCaption: string;
   gallery?: string[];
+  galleryDetails?: ProjectGalleryItem[];
   isVerified: boolean;
 }
 

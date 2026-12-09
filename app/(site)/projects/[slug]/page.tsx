@@ -26,7 +26,7 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} | JUBOH Project Case Study`,
+    title: project.title,
     description: project.summary,
   };
 }
@@ -70,28 +70,33 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Hero Architectural Gallery */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5 shadow-md">
-          <Image
-            src={project.coverImage}
-            alt={project.title}
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute top-6 left-6 flex flex-wrap gap-2">
-            <Badge variant="navy" className="backdrop-blur-sm">{project.discipline}</Badge>
-            <Badge variant="default">{project.status}</Badge>
+        <figure className="space-y-3">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5 shadow-md">
+            <Image
+              src={project.coverImage}
+              alt={project.imageAlt}
+              fill
+              className="object-cover"
+              sizes="100vw"
+              priority
+            />
+            <div className="absolute top-6 left-6 flex flex-wrap gap-2">
+              <Badge variant="navy" className="backdrop-blur-sm">{project.discipline}</Badge>
+              <Badge variant="default">{project.status}</Badge>
+            </div>
+            <div className="absolute bottom-6 left-6 right-6 sm:right-auto bg-brand-navy/90 backdrop-blur-md px-6 py-4 border border-white/10 text-white rounded-[2px] max-w-md">
+              <p className="text-[9px] uppercase tracking-kicker text-brand-brass font-semibold">
+                Location · {project.role}
+              </p>
+              <p className="font-serif text-lg font-normal mt-0.5">
+                {project.location}
+              </p>
+            </div>
           </div>
-          <div className="absolute bottom-6 left-6 right-6 sm:right-auto bg-brand-navy/90 backdrop-blur-md px-6 py-4 border border-white/10 text-white rounded-[2px] max-w-md">
-            <p className="text-[9px] uppercase tracking-kicker text-brand-brass font-semibold">
-              Project Location & Scope
-            </p>
-            <p className="font-serif text-lg font-normal mt-0.5">
-              {project.location}
-            </p>
-          </div>
-        </div>
+          <figcaption className="text-xs text-brand-charcoal/65 font-light">
+            {project.imageCaption}
+          </figcaption>
+        </figure>
 
         {/* Two-Column Details & Facts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -112,6 +117,16 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
+            {/* Engagement Outcome */}
+            <div className="p-8 bg-brand-ivory border border-brand-hairline rounded-[2px] space-y-2">
+              <p className="text-[10px] uppercase tracking-kicker text-brand-brass font-semibold">
+                Current Outcome &amp; Delivery Milestone
+              </p>
+              <p className="text-sm sm:text-base text-brand-charcoal/85 leading-relaxed font-light">
+                {project.outcome}
+              </p>
+            </div>
+
             {/* Program Highlights */}
             <div className="p-8 bg-white border border-brand-hairline rounded-[2px] space-y-4">
               <h3 className="font-serif text-2xl text-brand-charcoal">
@@ -128,25 +143,34 @@ export default async function ProjectDetailPage({
             </div>
 
             {/* Gallery Image If Available */}
-            {project.gallery && project.gallery.length > 1 && (
+            {(project.galleryDetails?.length || (project.gallery && project.gallery.length > 1)) && (
               <div className="space-y-4">
                 <h3 className="font-serif text-2xl text-brand-charcoal">
                   Architectural Perspectives
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {project.gallery.map((img, idx) => (
-                    <div
-                      key={idx}
-                      className="relative aspect-[16/10] overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5"
-                    >
-                      <Image
-                        src={img}
-                        alt={`${project.title} perspective ${idx + 1}`}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                      />
-                    </div>
+                  {(project.galleryDetails ??
+                    project.gallery?.map((src, idx) => ({
+                      src,
+                      alt: `${project.title} perspective ${idx + 1}`,
+                      caption: `${project.title} — representative view ${idx + 1}.`,
+                    })) ??
+                    []
+                  ).map((item, idx) => (
+                    <figure key={idx} className="space-y-2">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] border border-brand-hairline bg-brand-charcoal/5">
+                        <Image
+                          src={item.src}
+                          alt={item.alt}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                      </div>
+                      <figcaption className="text-xs text-brand-charcoal/60 font-light">
+                        {item.caption}
+                      </figcaption>
+                    </figure>
                   ))}
                 </div>
               </div>
@@ -166,17 +190,25 @@ export default async function ProjectDetailPage({
               </div>
 
               <div className="divide-y divide-brand-hairline text-sm">
-                <div className="py-3 flex justify-between items-center">
+                <div className="py-3 flex justify-between items-center gap-4">
+                  <span className="text-brand-charcoal/60">Location</span>
+                  <span className="font-medium text-brand-charcoal text-right">{project.location}</span>
+                </div>
+                <div className="py-3 flex justify-between items-center gap-4">
                   <span className="text-brand-charcoal/60">Discipline</span>
-                  <span className="font-medium text-brand-charcoal">{project.discipline}</span>
+                  <span className="font-medium text-brand-charcoal text-right">{project.discipline}</span>
                 </div>
-                <div className="py-3 flex justify-between items-center">
+                <div className="py-3 flex justify-between items-center gap-4">
                   <span className="text-brand-charcoal/60">JUBOH Role</span>
-                  <span className="font-medium text-brand-charcoal">{project.role}</span>
+                  <span className="font-medium text-brand-charcoal text-right">{project.role}</span>
                 </div>
-                <div className="py-3 flex justify-between items-center">
+                <div className="py-3 flex justify-between items-center gap-4">
                   <span className="text-brand-charcoal/60">Project Status</span>
                   <Badge variant="outline">{project.status}</Badge>
+                </div>
+                <div className="py-3 flex flex-col gap-1">
+                  <span className="text-xs text-brand-charcoal/60">Outcome / Milestone</span>
+                  <span className="font-medium text-brand-charcoal text-xs leading-relaxed">{project.outcome}</span>
                 </div>
                 {Object.entries(project.specifications).map(([key, val]) => (
                   <div key={key} className="py-3 flex flex-col gap-1">
