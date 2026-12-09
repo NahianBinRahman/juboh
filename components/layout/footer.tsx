@@ -23,7 +23,7 @@ export function Footer() {
                 alt={siteConfig.name}
                 width={864}
                 height={409}
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-16 sm:h-[72px] w-auto object-contain"
               />
             </Link>
 

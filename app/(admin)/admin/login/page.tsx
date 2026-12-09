@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
               alt="JUBOH Companies"
               width={864}
               height={409}
-              className="h-12 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </Link>
 

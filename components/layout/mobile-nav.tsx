@@ -95,7 +95,7 @@ export function MobileNav({ isDark = false }: MobileNavProps) {
                 alt={siteConfig.name}
                 width={864}
                 height={409}
-                className="h-9 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
             </Link>
 

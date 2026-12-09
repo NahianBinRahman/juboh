@@ -57,7 +57,7 @@ export function Header() {
             height={409}
             priority
             className={cn(
-              "h-10 sm:h-11 w-auto object-contain transition-all duration-200",
+              "h-12 sm:h-14 w-auto object-contain transition-all duration-200",
               !(isDarkOverlay || isScrolled) && "brightness-0 opacity-90"
             )}
           />
